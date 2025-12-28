@@ -1,0 +1,16 @@
+com\worch\tests\service\UserServiceTest.class
+com\worch\tests\controller\LogoutIntegrationTest.class
+com\worch\tests\util\TestUserBuilder.class
+com\worch\WorchApplicationTests.class
+com\worch\tests\constants\TestApiUrls.class
+com\worch\tests\service\AuthServiceTest.class
+com\worch\tests\service\StackServiceTest.class
+com\worch\tests\controller\StackControllerIntegrationTest.class
+com\worch\tests\controller\LoginIntegrationTest.class
+com\worch\tests\common\AbstractIntegrationTest.class
+com\worch\tests\dto\RegisterRequestValidationTest.class
+com\worch\tests\controller\ChannelControllerTest.class
+com\worch\tests\controller\RegistrationIntegrationTest.class
+com\worch\tests\service\PaymentServiceTest.class
+com\worch\tests\controller\UserControllerTest.class
+com\worch\tests\service\ChannelServiceTest.class

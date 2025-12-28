@@ -1,0 +1,16 @@
+E:\IdeaProjects\Worch2\src\test\java\com\worch\tests\common\AbstractIntegrationTest.java
+E:\IdeaProjects\Worch2\src\test\java\com\worch\tests\constants\TestApiUrls.java
+E:\IdeaProjects\Worch2\src\test\java\com\worch\tests\controller\ChannelControllerTest.java
+E:\IdeaProjects\Worch2\src\test\java\com\worch\tests\controller\LoginIntegrationTest.java
+E:\IdeaProjects\Worch2\src\test\java\com\worch\tests\controller\LogoutIntegrationTest.java
+E:\IdeaProjects\Worch2\src\test\java\com\worch\tests\controller\RegistrationIntegrationTest.java
+E:\IdeaProjects\Worch2\src\test\java\com\worch\tests\controller\StackControllerIntegrationTest.java
+E:\IdeaProjects\Worch2\src\test\java\com\worch\tests\controller\UserControllerTest.java
+E:\IdeaProjects\Worch2\src\test\java\com\worch\tests\dto\RegisterRequestValidationTest.java
+E:\IdeaProjects\Worch2\src\test\java\com\worch\tests\service\AuthServiceTest.java
+E:\IdeaProjects\Worch2\src\test\java\com\worch\tests\service\ChannelServiceTest.java
+E:\IdeaProjects\Worch2\src\test\java\com\worch\tests\service\PaymentServiceTest.java
+E:\IdeaProjects\Worch2\src\test\java\com\worch\tests\service\StackServiceTest.java
+E:\IdeaProjects\Worch2\src\test\java\com\worch\tests\service\UserServiceTest.java
+E:\IdeaProjects\Worch2\src\test\java\com\worch\tests\util\TestUserBuilder.java
+E:\IdeaProjects\Worch2\src\test\java\com\worch\WorchApplicationTests.java
