@@ -1,20 +1,22 @@
 package com.worch.model.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
+import java.util.Date;
 import java.util.UUID;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
 
 @Entity
-@Table(name = "\"user\"")
+@Table(name = "users")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -23,28 +25,29 @@ import lombok.Setter;
 public class User {
 
     @Id
-    @GeneratedValue
-    @Column(columnDefinition = "UUID")
+    @GeneratedValue(strategy = GenerationType.UUID)
+    @Column(name = "id", columnDefinition = "uuid", updatable = false, nullable = false)
     private UUID id;
 
-    @Column()
+    @Column(name = "phone", unique = true, nullable = false, length = 16)
     private String phone;
 
-    @Column(unique = true, nullable = false)
-    private String login;
-
-    @Column(nullable = false)
-    private String password;
-
-    @Column
-    private String email;
-
-    @Column()
+    @Column(name = "first_name", nullable = false, length = 30)
     private String firstName;
 
-    @Column()
+    @Column(name = "last_name", nullable = false, length = 150)
     private String lastName;
 
-    @Column()
+    @Column(name = "image_url")
+    private String image;
+
+    @Column(name = "birthday", nullable = false)
+    private LocalDate birthday;
+
+    @Column(name = "language", nullable = false, length = 10)
+    private String language;
+
+    @CreationTimestamp
+    @Column(name = "created_at", nullable = false, updatable = false)
     private OffsetDateTime createdAt;
 }

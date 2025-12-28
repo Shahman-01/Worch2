@@ -5,6 +5,8 @@ import com.worch.model.dto.response.ChannelResponseDto;
 import com.worch.model.entity.Channel;
 import org.mapstruct.Mapper;
 
+import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
 import java.util.List;
 
 @Mapper(componentModel = "spring")
@@ -15,5 +17,9 @@ public interface ChannelMapper {
         return channels.stream()
                 .map(this::toDto)
                 .collect(java.util.stream.Collectors.toList());
+    }
+
+    default LocalDateTime map(OffsetDateTime value) {
+        return value == null ? null : value.toLocalDateTime();
     }
 }

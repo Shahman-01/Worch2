@@ -12,15 +12,6 @@ import java.time.OffsetDateTime;
 import java.util.Set;
 import java.util.UUID;
 
-@NamedEntityGraph(
-        name = "Channel.withMembers",
-        attributeNodes = @NamedAttributeNode(value = "members",
-                subgraph = "membersWithUserAndRole"),
-        subgraphs = @NamedSubgraph(
-                name = "membersWithUserAndRole",
-                attributeNodes = {@NamedAttributeNode("user"), @NamedAttributeNode("role")}
-        )
-)
 @Entity
 @Table(name = "channel")
 @Getter
@@ -31,33 +22,31 @@ import java.util.UUID;
 public class Channel {
 
     @Id
-    @GeneratedValue
+    @GeneratedValue(strategy = GenerationType.UUID)
+    @Column(name = "id", columnDefinition = "uuid", updatable = false, nullable = false)
     private UUID id;
 
-    @Column(nullable = false)
+    @Column(name = "name", nullable = false, length = 100)
     private String name;
 
+    @Column(name = "description", length = 500)
     private String description;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "owner_id")
+    @JoinColumn(name = "owner_id", nullable = false)
     private User owner;
 
-    @Column
-    private Boolean isPrivate;
+    @Column(name = "is_private", nullable = false)
+    private boolean isPrivate;
 
-    private String password;
+    @Column(name = "password_hash", length = 255)
+    private String passwordHash;
 
-    @Column(nullable = false)
-    private Boolean ageRestricted;
-
-    @OneToMany(mappedBy = "channel", cascade = CascadeType.ALL)
-    private Set<ChannelUser> members;
+    @Column(name = "age_restricted" ,nullable = false)
+    private boolean ageRestricted;
 
     @CreationTimestamp
+    @Column(name = "created_at", nullable = false, updatable = false)
     private OffsetDateTime createdAt;
-
-    @UpdateTimestamp
-    private OffsetDateTime updatedAt;
 }
 
