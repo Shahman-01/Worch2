@@ -44,11 +44,11 @@ class AuthServiceTest {
                 "User"
         );
 
-        when(userRepository.existsByLogin("testuser")).thenReturn(false);
+        when(userRepository.existsByPhone("testuser")).thenReturn(false);
 
         User mappedUser = new User();
-        mappedUser.setLogin("testuser");
-        mappedUser.setEmail("test@mail.com");
+        //mappedUser.setLogin("testuser");
+        //mappedUser.setEmail("test@mail.com");
         mappedUser.setFirstName("Test");
         mappedUser.setLastName("User");
         when(userMapper.toEntity(request)).thenReturn(mappedUser);

@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-12-26T16:56:40+0300",
+    date = "2025-12-29T01:53:26+0300",
     comments = "version: 1.6.3, compiler: javac, environment: Java 21.0.9 (Microsoft)"
 )
 @Component
@@ -25,9 +25,6 @@ public class UserMapperImpl implements UserMapper {
         User.UserBuilder user = User.builder();
 
         user.phone( dto.phone() );
-        user.login( dto.login() );
-        user.password( dto.password() );
-        user.email( dto.email() );
         user.firstName( dto.firstName() );
         user.lastName( dto.lastName() );
 
@@ -41,18 +38,16 @@ public class UserMapperImpl implements UserMapper {
         }
 
         String phone = null;
-        String login = null;
-        String password = null;
-        String email = null;
         String firstName = null;
         String lastName = null;
 
         phone = entity.getPhone();
-        login = entity.getLogin();
-        password = entity.getPassword();
-        email = entity.getEmail();
         firstName = entity.getFirstName();
         lastName = entity.getLastName();
+
+        String login = null;
+        String password = null;
+        String email = null;
 
         RegisterRequest registerRequest = new RegisterRequest( phone, login, password, email, firstName, lastName );
 
@@ -67,19 +62,18 @@ public class UserMapperImpl implements UserMapper {
 
         UUID id = null;
         String phone = null;
-        String login = null;
-        String email = null;
         String firstName = null;
         String lastName = null;
         OffsetDateTime createdAt = null;
 
         id = user.getId();
         phone = user.getPhone();
-        login = user.getLogin();
-        email = user.getEmail();
         firstName = user.getFirstName();
         lastName = user.getLastName();
         createdAt = user.getCreatedAt();
+
+        String login = null;
+        String email = null;
 
         UserProfileResponse userProfileResponse = new UserProfileResponse( id, phone, login, email, firstName, lastName, createdAt );
 

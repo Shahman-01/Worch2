@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-12-26T16:56:40+0300",
+    date = "2025-12-29T01:53:26+0300",
     comments = "version: 1.6.3, compiler: javac, environment: Java 21.0.9 (Microsoft)"
 )
 @Component
@@ -32,9 +32,7 @@ public class ChannelMapperImpl implements ChannelMapper {
         name = channel.getName();
         description = channel.getDescription();
         password = channel.getPassword();
-        if ( channel.getAgeRestricted() != null ) {
-            ageRestricted = channel.getAgeRestricted();
-        }
+        ageRestricted = channel.isAgeRestricted();
         createdAt = map( channel.getCreatedAt() );
 
         boolean is = false;

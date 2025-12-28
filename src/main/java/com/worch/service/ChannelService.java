@@ -54,7 +54,7 @@ public class ChannelService {
 
         channel.setName(request.getName());
         channel.setDescription(request.getDescription());
-        channel.setIsPrivate(request.getIsPrivate());
+        channel.setPrivate(request.getIsPrivate());
         channel.setAgeRestricted(request.getAgeRestricted());
 
         if (request.getIsPrivate() && request.getPassword() != null) {

@@ -46,8 +46,11 @@ E:\IdeaProjects\Worch2\src\main\java\com\worch\model\dto\response\ValidationErro
 E:\IdeaProjects\Worch2\src\main\java\com\worch\model\entity\Channel.java
 E:\IdeaProjects\Worch2\src\main\java\com\worch\model\entity\ChannelUser.java
 E:\IdeaProjects\Worch2\src\main\java\com\worch\model\entity\Choice.java
+E:\IdeaProjects\Worch2\src\main\java\com\worch\model\entity\ChoiceOption.java
+E:\IdeaProjects\Worch2\src\main\java\com\worch\model\entity\ExpertApplication.java
 E:\IdeaProjects\Worch2\src\main\java\com\worch\model\entity\ExpertProfile.java
 E:\IdeaProjects\Worch2\src\main\java\com\worch\model\entity\Group.java
+E:\IdeaProjects\Worch2\src\main\java\com\worch\model\entity\GroupUser.java
 E:\IdeaProjects\Worch2\src\main\java\com\worch\model\entity\Payment.java
 E:\IdeaProjects\Worch2\src\main\java\com\worch\model\entity\Role.java
 E:\IdeaProjects\Worch2\src\main\java\com\worch\model\entity\Stack.java
@@ -56,8 +59,11 @@ E:\IdeaProjects\Worch2\src\main\java\com\worch\model\entity\User.java
 E:\IdeaProjects\Worch2\src\main\java\com\worch\model\entity\Vote.java
 E:\IdeaProjects\Worch2\src\main\java\com\worch\model\enums\ChoiceStatus.java
 E:\IdeaProjects\Worch2\src\main\java\com\worch\model\enums\converter\ChoiceStatusConverter.java
+E:\IdeaProjects\Worch2\src\main\java\com\worch\model\enums\converter\UserLanguageConverter.java
 E:\IdeaProjects\Worch2\src\main\java\com\worch\model\enums\CurrencyEnum.java
+E:\IdeaProjects\Worch2\src\main\java\com\worch\model\enums\ExpertStatus.java
 E:\IdeaProjects\Worch2\src\main\java\com\worch\model\enums\PaymentStatusEnum.java
+E:\IdeaProjects\Worch2\src\main\java\com\worch\model\enums\UserLanguage.java
 E:\IdeaProjects\Worch2\src\main\java\com\worch\model\specification\ChoiceSpecifications.java
 E:\IdeaProjects\Worch2\src\main\java\com\worch\permissions\AbstractPermissionChecker.java
 E:\IdeaProjects\Worch2\src\main\java\com\worch\repository\ChannelRepository.java

@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-12-26T16:56:40+0300",
+    date = "2025-12-29T01:53:26+0300",
     comments = "version: 1.6.3, compiler: javac, environment: Java 21.0.9 (Microsoft)"
 )
 @Component
@@ -24,22 +24,17 @@ public class StackMapperImpl implements StackMapper {
         UUID id = null;
         String title = null;
         String description = null;
-        UUID creatorId = null;
-        boolean isQuiz = false;
         boolean published = false;
         OffsetDateTime createdAt = null;
 
         id = entity.getId();
         title = entity.getTitle();
         description = entity.getDescription();
-        creatorId = entity.getCreatorId();
-        if ( entity.getIsQuiz() != null ) {
-            isQuiz = entity.getIsQuiz();
-        }
-        if ( entity.getPublished() != null ) {
-            published = entity.getPublished();
-        }
+        published = entity.isPublished();
         createdAt = entity.getCreatedAt();
+
+        UUID creatorId = null;
+        boolean isQuiz = false;
 
         StackResponseDto stackResponseDto = new StackResponseDto( id, title, description, creatorId, isQuiz, published, createdAt );
 

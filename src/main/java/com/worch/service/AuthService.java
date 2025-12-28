@@ -32,7 +32,7 @@ public class AuthService {
 
     @Transactional
     public void register(@Valid RegisterRequest request) {
-        validateLogin(request.login());
+        validatePhone(request.login());
         User user = userMapper.toEntity(request);
         user.setCreatedAt(OffsetDateTime.now());
 
@@ -76,10 +76,11 @@ public class AuthService {
         }
     }
 
-    private void validateLogin(String login) {
-        if (userRepository.existsByLogin(login)) {
-            log.warn("Попытка регистрации с уже существующим логином: {}", login);
-            throw new LoginAlreadyExistsException("Логин уже занят");
+    private void validatePhone(String phone) {
+        if (userRepository.existsByPhone(phone)) {
+            log.warn("Попытка регистрации с уже существующим телефоном: {}", phone);
+            throw new LoginAlreadyExistsException("Телефон уже занят");
         }
     }
+
 }

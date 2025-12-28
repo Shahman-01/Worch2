@@ -24,16 +24,15 @@ public class UserService {
     }
 
     public UUID getCurrentUserId() {
-        String currentLogin = SecurityContextHolder.getContext()
-                .getAuthentication()
-                .getName();
-
-        if ("anonymousUser".equals(currentLogin)) {
+        var auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || !auth.isAuthenticated() || "anonymousUser".equals(auth.getName())) {
             throw new UserNotAuthenticatedException("User is not authenticated");
         }
 
-        return userRepository.findByLogin(currentLogin)
-                .orElseThrow(() -> new UserNotFoundException("Текущий пользователь не найден: " + currentLogin))
+        String phone = auth.getName(); // тут должен быть phone (например +316...)
+        return userRepository.findByPhone(phone)
+                .orElseThrow(() -> new UserNotFoundException("Текущий пользователь не найден: " + phone))
                 .getId();
     }
+
 }

@@ -1,16 +1,14 @@
-
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
-CREATE TABLE IF NOT EXISTS users(
+CREATE TABLE IF NOT EXISTS users (
     id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-    phone VARCHAR(16) UNIQUE NOT NULL,
-    first_name VARCHAR(30) NOT NULL,
-    last_name VARCHAR(150) NOT NULL,
+    phone varchar(16) UNIQUE NOT NULL,
+    first_name varchar(30) NOT NULL,
+    last_name varchar(150) NOT NULL,
     image_url text,
     birthday date NOT NULL,
-    language VARCHAR(10) NOT NULL,
+    language varchar(10) NOT NULL,
     created_at timestamptz NOT NULL DEFAULT now(),
-
 
     CONSTRAINT chk_users_phone_e164
     CHECK (phone ~ '^\+[1-9][0-9]{7,14}$'),
@@ -26,8 +24,4 @@ CREATE TABLE IF NOT EXISTS users(
 
     CONSTRAINT chk_users_birthday_valid
     CHECK (birthday BETWEEN DATE '1900-01-01' AND CURRENT_DATE)
-
     );
-
-
-

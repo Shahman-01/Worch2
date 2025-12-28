@@ -11,6 +11,5 @@ com\worch\tests\common\AbstractIntegrationTest.class
 com\worch\tests\dto\RegisterRequestValidationTest.class
 com\worch\tests\controller\ChannelControllerTest.class
 com\worch\tests\controller\RegistrationIntegrationTest.class
-com\worch\tests\service\PaymentServiceTest.class
 com\worch\tests\controller\UserControllerTest.class
 com\worch\tests\service\ChannelServiceTest.class

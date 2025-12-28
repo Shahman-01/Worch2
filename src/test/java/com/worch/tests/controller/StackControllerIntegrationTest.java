@@ -5,10 +5,17 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.worch.model.entity.Stack;
+import com.worch.model.entity.User;
+import com.worch.model.enums.UserLanguage;
 import com.worch.repository.StackRepository;
+import com.worch.repository.UserRepository;
 import com.worch.tests.common.AbstractIntegrationTest;
+
+import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.UUID;
+
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -31,18 +38,28 @@ public class StackControllerIntegrationTest extends AbstractIntegrationTest {
 
   @Autowired
   private StackRepository stackRepository;
+  private UserRepository userRepository;
 
   @BeforeEach
   void setUp() {
     stackRepository.deleteAll();
+
+      User creator = userRepository.save(User.builder()
+              .phone("+31612345678")
+              .firstName("Test")
+              .lastName("Creator")
+              .birthday(LocalDate.of(1990, 1, 1))
+              .language(UserLanguage.RU)
+              .build());
+
 
     for (int i = 1; i <= 3; i++) {
       Stack stack = new Stack();
       stack.setId(UUID.randomUUID());
       stack.setTitle("Stack " + i);
       stack.setDescription("Description " + i);
-      stack.setCreatorId(UUID.randomUUID());
-      stack.setIsQuiz(false);
+      stack.setCreator(creator);
+      stack.setQuiz(false);
       stack.setPublished(true);
       stack.setCreatedAt(OffsetDateTime.now());
 

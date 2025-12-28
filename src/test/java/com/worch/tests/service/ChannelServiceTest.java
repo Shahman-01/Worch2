@@ -54,7 +54,7 @@ class ChannelServiceTest {
         Channel result = channelService.createChannel(request);
 
         assertThat(result.getPassword()).isEqualTo("$encodedPassword");
-        assertThat(result.getIsPrivate()).isTrue();
+        assertThat(result.isPrivate()).isTrue();
         verify(channelRepository).save(any(Channel.class));
     }
 
@@ -72,7 +72,7 @@ class ChannelServiceTest {
 
         Channel result = channelService.createChannel(request);
 
-        assertThat(result.getIsPrivate()).isFalse();
+        assertThat(result.isPrivate()).isFalse();
         assertThat(result.getPassword()).isNull();
     }
 

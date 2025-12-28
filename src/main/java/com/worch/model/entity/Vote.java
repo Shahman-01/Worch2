@@ -2,33 +2,39 @@ package com.worch.model.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.OffsetDateTime;
 import java.util.UUID;
 
 @Entity
-@Builder
-@NoArgsConstructor
-@AllArgsConstructor
+@Table(name = "votes")
 @Getter
 @Setter
-@Table(name = "vote")
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Vote {
 
     @Id
-    @GeneratedValue(generator = "UUID")
-    @Column(name = "id")
+    @GeneratedValue(strategy = GenerationType.UUID)
+    @Column(name = "id", columnDefinition = "uuid", updatable = false, nullable = false)
     private UUID id;
 
-    @Column(name = "choice_id")
-    private UUID choiceId;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "choice_id", nullable = false)
+    private Choice choice;
 
-    @Column(name = "option_id")
-    private UUID optionId;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "choice_option_id", nullable = false)
+    private ChoiceOption choiceOption;
 
-    @Column(name = "user_id")
-    private UUID userId;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
 
-    @Column(name = "voted_at")
+
+    @Column(name = "voted_at", nullable = false, updatable = false, insertable = false)
     private OffsetDateTime votedAt;
 }
+
