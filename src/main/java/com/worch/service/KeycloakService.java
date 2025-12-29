@@ -28,25 +28,29 @@ public class KeycloakService {
     private final OAuth2Properties oauth2Properties;
 
 
-    public void createUser(RegisterRequest request) {
+    public String createUser(RegisterRequest request) {
         UserRepresentation userRep = buildUserRepresentation(request);
-        String userId = createUserInKeycloak(userRep);
+        String userId = createUserInKeycloak(userRep); // тут достаёшь id из response Location
         assignDefaultRole(userId);
         log.debug("Пользователь '{}' создан в Keycloak с ролью '{}'", request.login(), defaultRole);
+        return userId;
     }
 
-    public void rollbackUserCreation(String login) {
+    public void deleteUserById(String userId) {
+        keycloakAdmin.realm(oauth2Properties.getRealm())
+                .users()
+                .get(userId)
+                .remove();
+    }
+
+    public void rollbackUserCreationById(String userId) {
         try {
-            List<UserRepresentation> users = getRealmResource().users().search(login);
-            if (!users.isEmpty()) {
-                getRealmResource().users().delete(users.get(0).getId());
-                log.debug("Откат: пользователь '{}' удалён из Keycloak", login);
-            }
-        } catch (Exception e) {
-            log.error("Не удалось откатить создание пользователя {}: {}", login, e.getMessage());
-            throw new KeycloakOperationException("Не удалось откатить создание пользователя", 500);
+            keycloakAdmin.realm(oauth2Properties.getRealm()).users().get(userId).remove();
+        } catch (Exception ex) {
+            log.warn("Rollback Keycloak user failed for id={}", userId, ex);
         }
     }
+
 
     private UserRepresentation buildUserRepresentation(RegisterRequest request) {
         UserRepresentation user = new UserRepresentation();

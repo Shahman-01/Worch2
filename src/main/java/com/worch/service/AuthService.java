@@ -10,8 +10,13 @@ import com.worch.model.dto.request.LoginRequest;
 import com.worch.model.dto.request.RegisterRequest;
 import com.worch.model.dto.response.LoginResponse;
 import com.worch.model.entity.User;
+import com.worch.model.enums.UserLanguage;
 import com.worch.repository.UserRepository;
+
+import com.worch.util.PhoneNormalizer;
 import jakarta.validation.Valid;
+
+import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -19,6 +24,8 @@ import org.keycloak.admin.client.KeycloakBuilder;
 import org.keycloak.representations.AccessTokenResponse;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 @Slf4j
 @Service
@@ -29,27 +36,51 @@ public class AuthService {
     private final UserRepository userRepository;
     private final UserMapper userMapper;
     private final OAuth2Properties oauth2Properties;
+    private final PhoneNormalizer phoneNormalizer;
 
     @Transactional
     public void register(@Valid RegisterRequest request) {
-        validatePhone(request.login());
+
+        // 1) Нормализуем телефон в E.164 (чтобы прошёл CHECK)
+        String phoneE164 = phoneNormalizer.toE164(request.phone());
+
+        // 2) Проверяем телефон в БД ДО Keycloak (иначе создашь в KC и потом откат)
+        validatePhone(phoneE164);
+
+        // 3) Собираем сущность
         User user = userMapper.toEntity(request);
-        user.setCreatedAt(OffsetDateTime.now());
+        user.setPhone(phoneE164);
+        user.setBirthday(LocalDate.now());
+        user.setLanguage(UserLanguage.RU);
+
+        String keycloakUserId = null;
 
         try {
-            keycloakService.createUser(request);
-        } catch (KeycloakOperationException e) {
-            log.error("Ошибка регистрации пользователя в Keycloak: {}", e.getMessage());
-            throw e;
-        }
+            keycloakUserId = keycloakService.createUser(request);
 
-        try {
-            userRepository.save(user);
+            final String idToRollback = keycloakUserId;
+            TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+                @Override
+                public void afterCompletion(int status) {
+                    if (status != STATUS_COMMITTED) {
+                        try {
+                            keycloakService.deleteUserById(idToRollback);
+                            log.warn("Транзакция БД откатилась — удалили пользователя из Keycloak id={}", idToRollback);
+                        } catch (Exception ex) {
+                            // важно: тут нельзя кидать исключение наружу, транзакция уже завершена
+                            log.error("Не удалось удалить пользователя из Keycloak после rollback, id={}", idToRollback, ex);
+                        }
+                    }
+                }
+            });
+            userRepository.saveAndFlush(user);
+
             log.debug("Пользователь успешно зарегистрирован: {}", request.login());
+
+        } catch (KeycloakOperationException e) {
+            throw e;
         } catch (Exception e) {
-            log.error("Ошибка сохранения пользователя в БД. Откатываем создание пользователя в Keycloak", e);
-            keycloakService.rollbackUserCreation(request.login());
-            throw new DatabaseOperationException("Ошибка сохранения пользователя", e);
+            throw new DatabaseOperationException("Ошибка регистрации пользователя", e);
         }
     }
 

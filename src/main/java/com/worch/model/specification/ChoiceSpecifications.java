@@ -11,7 +11,7 @@ public class ChoiceSpecifications {
       if (creatorId == null) {
         return cb.isTrue(cb.literal(true));
       }
-      return cb.equal(root.get("creatorId"), creatorId);
+      return cb.equal(root.get("creator"), creatorId);
     };
   }
 }

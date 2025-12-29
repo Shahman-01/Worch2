@@ -30,7 +30,7 @@ public class GroupService {
         }
 
         Set<UUID> ownerIDs = groups.stream()
-                .map(Group::getId)
+                .map(group -> group.getOwner().getId())
                 .collect(Collectors.toSet());
 
         Map<UUID, User> ownersMap = userRepository.findAllById(ownerIDs).stream().
