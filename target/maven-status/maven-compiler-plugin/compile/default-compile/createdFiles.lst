@@ -14,6 +14,7 @@ com\worch\model\enums\UserLanguage.class
 com\worch\service\StackService.class
 com\worch\exceptions\GlobalExceptionHandler.class
 com\worch\exceptions\StackNotFoundException.class
+com\worch\util\PhoneNormalizer.class
 com\worch\repository\ChoiceRepository.class
 com\worch\model\entity\StackItem.class
 com\worch\config\SecurityConfig.class
@@ -88,6 +89,7 @@ com\worch\telegram\LinkBot.class
 com\worch\repository\ExpertProfileRepository.class
 com\worch\model\dto\request\CreateChannelRequest$CreateChannelRequestBuilder.class
 com\worch\model\entity\StackItem$StackItemBuilder.class
+com\worch\service\AuthService$1.class
 com\worch\exceptions\ApiException.class
 com\worch\controllers\UserController.class
 com\worch\service\GroupService.class
