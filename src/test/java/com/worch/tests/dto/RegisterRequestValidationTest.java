@@ -21,18 +21,18 @@ class RegisterRequestValidationTest {
 
     static Stream<RegisterRequest> validRequests() {
         return Stream.of(
-                new RegisterRequest("+79991234567", "user1", "Pass123!", "user@mail.com", "Ivan", "Ivanov"),
-                new RegisterRequest("+79991234567", "user2", "Pass123!", "test@mail.com", "Ivan", "Ivanov"),
-                new RegisterRequest("+7", "a", "1!", "test@mail.com", "A", "B")
+                new RegisterRequest("+79991234567", "Pass123!", "user@mail.com", "Ivan", "Ivanov"),
+                new RegisterRequest("+79991234567", "Pass123!", "test@mail.com", "Ivan", "Ivanov"),
+                new RegisterRequest("+7",  "1!", "test@mail.com", "A", "B")
         );
     }
 
     static Stream<RegisterRequest> invalidRequests() {
         return Stream.of(
-                new RegisterRequest(null, null, null, null, null, null),
-                new RegisterRequest("+79991234567", "user", "Pass123!", "invalid_email", "Ivan", "Ivanov"),
-                new RegisterRequest("+79991234567", "user", "", null, "Ivan", "Ivanov"),
-                new RegisterRequest("+79991234567", "user", "Pass123!", null, "", "Ivanov")
+                new RegisterRequest(null, null, null, null, null),
+                new RegisterRequest("+79991234567",  "Pass123!", "invalid_email", "Ivan", "Ivanov"),
+                new RegisterRequest("+79991234567", "", null, "Ivan", "Ivanov"),
+                new RegisterRequest("+79991234567", "Pass123!", null, "", "Ivanov")
         );
     }
 

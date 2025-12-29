@@ -32,7 +32,7 @@ public class KeycloakService {
         UserRepresentation userRep = buildUserRepresentation(request);
         String userId = createUserInKeycloak(userRep); // тут достаёшь id из response Location
         assignDefaultRole(userId);
-        log.debug("Пользователь '{}' создан в Keycloak с ролью '{}'", request.login(), defaultRole);
+        log.debug("Пользователь '{}' создан в Keycloak с ролью '{}'", request.phone(), defaultRole);
         return userId;
     }
 
@@ -54,7 +54,7 @@ public class KeycloakService {
 
     private UserRepresentation buildUserRepresentation(RegisterRequest request) {
         UserRepresentation user = new UserRepresentation();
-        user.setUsername(request.login());
+        user.setUsername(request.phone());
         user.setEmail(request.email());
         user.setFirstName(request.firstName());
         user.setLastName(request.lastName());

@@ -16,8 +16,8 @@ E:\IdeaProjects\Worch2\src\main\java\com\worch\exceptions\IncorrectUuidException
 E:\IdeaProjects\Worch2\src\main\java\com\worch\exceptions\InvalidEnumValueException.java
 E:\IdeaProjects\Worch2\src\main\java\com\worch\exceptions\InvalidPasswordException.java
 E:\IdeaProjects\Worch2\src\main\java\com\worch\exceptions\KeycloakOperationException.java
-E:\IdeaProjects\Worch2\src\main\java\com\worch\exceptions\LoginAlreadyExistsException.java
 E:\IdeaProjects\Worch2\src\main\java\com\worch\exceptions\PaymentNotFoundException.java
+E:\IdeaProjects\Worch2\src\main\java\com\worch\exceptions\PhoneAlreadyExistsException.java
 E:\IdeaProjects\Worch2\src\main\java\com\worch\exceptions\StackNotFoundException.java
 E:\IdeaProjects\Worch2\src\main\java\com\worch\exceptions\UserNotAuthenticatedException.java
 E:\IdeaProjects\Worch2\src\main\java\com\worch\exceptions\UserNotFoundException.java

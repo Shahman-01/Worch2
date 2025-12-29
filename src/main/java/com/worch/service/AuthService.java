@@ -4,7 +4,7 @@ import com.worch.config.OAuth2Properties;
 import com.worch.exceptions.DatabaseOperationException;
 import com.worch.exceptions.InvalidPasswordException;
 import com.worch.exceptions.KeycloakOperationException;
-import com.worch.exceptions.LoginAlreadyExistsException;
+import com.worch.exceptions.PhoneAlreadyExistsException;
 import com.worch.mapper.UserMapper;
 import com.worch.model.dto.request.LoginRequest;
 import com.worch.model.dto.request.RegisterRequest;
@@ -41,14 +41,19 @@ public class AuthService {
     @Transactional
     public void register(@Valid RegisterRequest request) {
 
-        // 1) Нормализуем телефон в E.164 (чтобы прошёл CHECK)
         String phoneE164 = phoneNormalizer.toE164(request.phone());
+        RegisterRequest normalizedRequest = new RegisterRequest(
+                phoneE164,
+                request.password(),
+                request.email(),
+                request.firstName(),
+                request.lastName()
+        );
 
-        // 2) Проверяем телефон в БД ДО Keycloak (иначе создашь в KC и потом откат)
         validatePhone(phoneE164);
 
-        // 3) Собираем сущность
-        User user = userMapper.toEntity(request);
+
+        User user = userMapper.toEntity(normalizedRequest);
         user.setPhone(phoneE164);
         user.setBirthday(LocalDate.now());
         user.setLanguage(UserLanguage.RU);
@@ -56,7 +61,7 @@ public class AuthService {
         String keycloakUserId = null;
 
         try {
-            keycloakUserId = keycloakService.createUser(request);
+            keycloakUserId = keycloakService.createUser(normalizedRequest);
 
             final String idToRollback = keycloakUserId;
             TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
@@ -75,7 +80,7 @@ public class AuthService {
             });
             userRepository.saveAndFlush(user);
 
-            log.debug("Пользователь успешно зарегистрирован: {}", request.login());
+            log.debug("Пользователь успешно зарегистрирован: {}", phoneE164);
 
         } catch (KeycloakOperationException e) {
             throw e;
@@ -86,12 +91,13 @@ public class AuthService {
 
     public LoginResponse login(LoginRequest request) {
         try {
+            String phoneE164 = phoneNormalizer.toE164(request.phone());
             AccessTokenResponse tokenResponse = KeycloakBuilder.builder()
                     .serverUrl(oauth2Properties.getAuthServerUrl())
                     .realm(oauth2Properties.getRealm())
                     .clientId(oauth2Properties.getClientId())
                     .clientSecret(oauth2Properties.getClientSecret())
-                    .username(request.login())
+                    .username(phoneE164)
                     .password(request.password())
                     .build()
                     .tokenManager()
@@ -102,7 +108,7 @@ public class AuthService {
                     tokenResponse.getRefreshToken()
             );
         } catch (Exception e) {
-            log.warn("Неуспешная попытка входа для пользователя '{}': {}", request.login(), e.getMessage());
+            log.warn("Неуспешная попытка входа для пользователя '{}': {}", request.phone(), e.getMessage());
             throw new InvalidPasswordException("Неверные учетные данные");
         }
     }
@@ -110,7 +116,7 @@ public class AuthService {
     private void validatePhone(String phone) {
         if (userRepository.existsByPhone(phone)) {
             log.warn("Попытка регистрации с уже существующим телефоном: {}", phone);
-            throw new LoginAlreadyExistsException("Телефон уже занят");
+            throw new PhoneAlreadyExistsException("Телефон уже занят");
         }
     }
 

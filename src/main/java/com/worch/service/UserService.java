@@ -29,7 +29,7 @@ public class UserService {
             throw new UserNotAuthenticatedException("User is not authenticated");
         }
 
-        String phone = auth.getName(); // тут должен быть phone (например +316...)
+        String phone = auth.getName();
         return userRepository.findByPhone(phone)
                 .orElseThrow(() -> new UserNotFoundException("Текущий пользователь не найден: " + phone))
                 .getId();

@@ -27,7 +27,7 @@ public class TestUserBuilder {
     }
 
     public RegisterRequest buildRegisterRequest() {
-        return new RegisterRequest(phone, login, password, email, firstName, lastName);
+        return new RegisterRequest(phone, password, email, firstName, lastName);
     }
 
     public LoginRequest buildLoginRequest() {

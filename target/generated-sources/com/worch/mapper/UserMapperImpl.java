@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2025-12-29T17:25:13+0300",
+    date = "2025-12-29T18:42:47+0300",
     comments = "version: 1.6.3, compiler: javac, environment: Java 21.0.9 (Microsoft)"
 )
 @Component
@@ -45,11 +45,10 @@ public class UserMapperImpl implements UserMapper {
         firstName = entity.getFirstName();
         lastName = entity.getLastName();
 
-        String login = null;
         String password = null;
         String email = null;
 
-        RegisterRequest registerRequest = new RegisterRequest( phone, login, password, email, firstName, lastName );
+        RegisterRequest registerRequest = new RegisterRequest( phone, password, email, firstName, lastName );
 
         return registerRequest;
     }

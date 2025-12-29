@@ -26,9 +26,9 @@ public class GlobalExceptionHandler {
     private static final String SESSION_ERROR_DEFAULT = "Ошибка сессии";
     private static final String ACCESS_DENIED_MESSAGE = "Доступ запрещён";
 
-    @ExceptionHandler(LoginAlreadyExistsException.class)
-    public ResponseEntity<ErrorResponse> handleLoginAlreadyExists(LoginAlreadyExistsException ex) {
-        log.warn("Login conflict: {}", ex.getMessage());
+    @ExceptionHandler(PhoneAlreadyExistsException.class)
+    public ResponseEntity<ErrorResponse> handlePhoneAlreadyExists(PhoneAlreadyExistsException ex) {
+        log.warn("Phone conflict: {}", ex.getMessage());
         return ResponseEntity.status(HttpStatus.CONFLICT)
                 .body(new ErrorResponse(ex.getMessage()));
     }

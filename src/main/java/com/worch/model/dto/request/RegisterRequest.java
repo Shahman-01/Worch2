@@ -6,9 +6,6 @@ public record RegisterRequest(
         @NotBlank(message = "Поле 'phone' обязательно")
         String phone,
 
-        @NotBlank(message = "Поле 'login' обязательно")
-        String login,
-
         @NotBlank(message = "Поле 'password' обязательно")
         String password,
 

@@ -13,9 +13,6 @@ public record UserProfileResponse(
         @Schema(description = "Номер телефона")
         String phone,
 
-        @Schema(description = "Логин пользователя", required = true)
-        String login,
-
         @Schema(description = "Email пользователя", required = true)
         String email,
 

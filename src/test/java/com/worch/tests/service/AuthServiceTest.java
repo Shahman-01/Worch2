@@ -37,7 +37,6 @@ class AuthServiceTest {
     void register_validRequestWithEmail_createsUserWithEmail() {
         RegisterRequest request = new RegisterRequest(
                 "+79991234567",
-                "testuser",
                 "Qwerty123!",
                 "test@mail.com",
                 "Test",

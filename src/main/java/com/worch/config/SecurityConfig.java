@@ -94,7 +94,7 @@ public class SecurityConfig {
                     .collect(Collectors.toList());
         });
 
-        converter.setPrincipalClaimName("login");
+        converter.setPrincipalClaimName("phone");
         return converter;
     }
 

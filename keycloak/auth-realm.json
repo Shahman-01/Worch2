@@ -907,7 +907,7 @@
         },
         {
           "id": "2602e31c-b967-4c14-b048-c88b87533e0d",
-          "name": "login",
+          "name": "phone",
           "protocol": "openid-connect",
           "protocolMapper": "oidc-usermodel-property-mapper",
           "consentRequired": false,
@@ -918,7 +918,7 @@
             "id.token.claim": "true",
             "lightweight.claim": "false",
             "access.token.claim": "true",
-            "claim.name": "login",
+            "claim.name": "phone",
             "jsonType.label": "String"
           }
         }
